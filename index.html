@@ -12,6 +12,12 @@
 <meta name="robots" content="noindex">
 <link rel="apple-touch-icon" href="icone-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icone-512.png">
+<link rel="manifest" id="mf" href="manifest.json">
+<script>
+  // Sur iPhone/iPad, le manifeste ferait perdre le lien de la cliente : on le retire tout de suite.
+  if (!/Android/i.test(navigator.userAgent || '')) { var m = document.getElementById('mf'); if (m) m.parentNode.removeChild(m); }
+</script>
 <style>
   *{box-sizing:border-box}
   html,body{margin:0;background:#FBF7F1;color:#2f4a3f;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
@@ -113,10 +119,8 @@
     if (lien && !OK.test(lien)) lien = '';
   } catch (e) {}
   // Le manifeste (icône + « Installer ») n'est ajouté que hors iPhone/iPad : sur iPhone, il ferait perdre le lien.
-  if (/Android/i.test(navigator.userAgent || '')) {
-    var mf = document.createElement('link'); mf.rel = 'manifest'; mf.href = 'manifest.webmanifest';
-    document.head.appendChild(mf);
-    if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js'); } catch (e) {} }
+  if (/Android/i.test(navigator.userAgent || '') && 'serviceWorker' in navigator) {
+    try { navigator.serviceWorker.register('sw.js'); } catch (e) {}
   }
 
   if (!lien) {
