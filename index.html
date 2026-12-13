@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mon Ménage</title>
+<meta name="apple-mobile-web-app-title" content="Mon Ménage">
+<meta name="application-name" content="Mon Ménage">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#356F66">
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#FBF7F1;color:#2f4a3f;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+  main{max-width:440px;margin:0 auto;padding:max(40px,env(safe-area-inset-top)) 22px 40px;text-align:center}
+  .ic{width:96px;height:96px;border-radius:22px;box-shadow:0 8px 24px rgba(53,111,102,.22)}
+  h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:2rem;margin:18px 0 6px}
+  p{font-size:1rem;line-height:1.5;margin:0 0 14px}
+  .card{background:#fff;border-radius:20px;padding:20px;margin-top:22px;box-shadow:0 4px 18px rgba(47,74,63,.08);text-align:left}
+  .card h2{font-size:1.0625rem;margin:0 0 12px;color:#356F66}
+  ol{margin:0;padding-left:1.3em;line-height:1.6}
+  li{margin-bottom:6px}
+  .btn{display:block;width:100%;border:0;border-radius:999px;background:#356F66;color:#fff;font-size:1rem;font-weight:700;padding:15px;margin-top:22px;text-decoration:none;text-align:center;cursor:pointer}
+  textarea{width:100%;min-height:92px;border:1px solid #cfd9d4;border-radius:14px;padding:12px;font-size:1rem;font-family:inherit;color:#2f4a3f}
+  .err{color:#A33B32;font-size:.9375rem;margin-top:10px;min-height:1.2em}
+  .small{font-size:.8125rem;color:#6b7a73;margin-top:22px}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <img class="ic" src="icone-180.png" alt="">
+  <h1>Mon Ménage</h1>
+
+  <!-- Vue 1 : lien pas encore renseigné -->
+  <section id="vLien" hidden>
+    <p>Collez ci-dessous le lien de votre planner<br>(celui de « Mes liens » dans votre Google Sheets).</p>
+    <textarea id="champ" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+    <div class="err" id="err"></div>
+    <button class="btn" id="valider">Valider mon lien</button>
+    <p class="small">Votre lien reste sur votre téléphone : il n'est envoyé nulle part.</p>
+  </section>
+
+  <!-- Vue 2 : lien prêt, ajout à l'écran d'accueil -->
+  <section id="vAjout" hidden>
+    <p>Votre planner est prêt. Ajoutez-le à votre écran d'accueil pour l'ouvrir d'un geste.</p>
+    <div class="card" id="cIos">
+      <h2>Sur iPhone ou iPad (Safari)</h2>
+      <ol>
+        <li>Touchez le bouton <b>Partager</b> (carré avec une flèche vers le haut).</li>
+        <li>Choisissez <b>« Sur l'écran d'accueil »</b>.</li>
+        <li>Touchez <b>Ajouter</b>.</li>
+      </ol>
+    </div>
+    <div class="card" id="cAndroid">
+      <h2>Sur Android (Chrome)</h2>
+      <ol>
+        <li>Touchez le menu <b>⋮</b> en haut à droite.</li>
+        <li>Choisissez <b>« Ajouter à l'écran d'accueil »</b>.</li>
+        <li>Touchez <b>Ajouter</b>.</li>
+      </ol>
+    </div>
+    <a class="btn" id="ouvrir" href="#">Ouvrir mon planner maintenant</a>
+    <p class="small"><a href="#" id="changer" style="color:#6b7a73">Changer de lien</a></p>
+  </section>
+
+  <!-- Vue 3 : ouverture depuis l'icône -->
+  <section id="vOuvre" hidden>
+    <p>Ouverture de votre planner…</p>
+    <a class="btn" id="ouvrir2" href="#">Ouvrir mon planner</a>
+  </section>
+</main>
+<script>
+(function () {
+  var OK = /^https:\/\/script\.google\.com\/(a\/macros\/[^\/]+|macros)\/s\/[A-Za-z0-9_-]+\/exec(\?cle=[A-Za-z0-9]+)?$/;
+  function $(id) { return document.getElementById(id); }
+  function show(id) { ['vLien', 'vAjout', 'vOuvre'].forEach(function (v) { $(v).hidden = (v !== id); }); }
+
+  // Le lien est rangé après le « # » de l'adresse : cette partie n'est jamais envoyée au serveur.
+  function lireLien() {
+    var h = location.hash.replace(/^#/, '');
+    var m = h.match(/(?:^|&)u=([^&]+)/);
+    if (!m) return '';
+    try { var u = decodeURIComponent(m[1]); return OK.test(u) ? u : ''; } catch (e) { return ''; }
+  }
+  function nettoyer(txt) {
+    var t = String(txt || '').trim();
+    var m = t.match(/https:\/\/script\.google\.com\/[^\s"'<>]+/);
+    if (!m) return '';
+    var u = m[0].replace(/[.,;)]+$/, '');
+    var base = u.split(/[?#]/)[0];
+    var cle = (u.match(/[?&]cle=([A-Za-z0-9]+)/) || [])[1];
+    u = base + (cle ? '?cle=' + cle : '');
+    return OK.test(u) ? u : '';
+  }
+
+  var standalone = window.navigator.standalone === true ||
+    (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+  var ua = navigator.userAgent || '';
+  var android = /Android/i.test(ua);
+  var lien = lireLien();
+
+  if (!lien) {
+    show('vLien');
+    $('valider').onclick = function () {
+      var u = nettoyer($('champ').value);
+      if (!u) { $('err').textContent = "Ce lien ne semble pas être celui de votre planner. Copiez-le depuis « Mes liens »."; return; }
+      location.replace(location.pathname + '#u=' + encodeURIComponent(u));
+      location.reload();
+    };
+    return;
+  }
+
+  if (standalone) {
+    show('vOuvre');
+    $('ouvrir2').href = lien;
+    location.replace(lien);
+    return;
+  }
+
+  show('vAjout');
+  $('cIos').hidden = android;
+  $('cAndroid').hidden = !android && /iPhone|iPad|iPod|Macintosh/i.test(ua);
+  $('ouvrir').href = lien;
+  $('changer').onclick = function (e) {
+    e.preventDefault();
+    location.replace(location.pathname + '#');
+    location.reload();
+  };
+})();
+</script>
+</body>
+</html>
