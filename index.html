@@ -57,6 +57,11 @@
       <div class="step"><div class="n">2</div><div class="t">Choisissez <b>« Sur l'écran d'accueil »</b> <small>(faites défiler si besoin)</small><br><span class="row"><span class="plus">+</span>Sur l'écran d'accueil</span></div></div>
       <div class="step"><div class="n">3</div><div class="t">Touchez <b>Ajouter</b> : l'icône apparaît sur votre écran</div><span class="add">Ajouter</span></div>
     </div>
+    <div id="sam" class="and" hidden>
+      <div class="step"><div class="n">1</div><div class="t">Touchez le menu <b>≡</b> (trois traits) en bas à droite</div><div class="share">≡</div></div>
+      <div class="step"><div class="n">2</div><div class="t">Choisissez <b>« Ajouter la page à »</b>, puis <b>« Écran d'accueil »</b><br><span class="row"><span class="plus">+</span>Ajouter la page à</span></div></div>
+      <div class="step"><div class="n">3</div><div class="t">Touchez <b>Ajouter</b> (ou <b>Installer</b>) : l'icône apparaît sur votre écran</div><span class="add">Ajouter</span></div>
+    </div>
     <div id="and" class="and" hidden>
       <div class="step"><div class="n">1</div><div class="t">Touchez le menu <b>⋮</b> en haut à droite de Chrome</div><div class="share">⋮</div></div>
       <div class="step"><div class="n">2</div><div class="t">Choisissez <b>« Ajouter à l'écran d'accueil »</b> <small>(ou « Installer l'application »)</small><br><span class="row"><span class="plus">+</span>Ajouter à l'écran d'accueil</span></div></div>
@@ -95,11 +100,24 @@
     return OK.test(u) ? u : '';
   }
 
-  var standalone = window.navigator.standalone === true ||
+  var standalone = window.navigator.standalone === true || /[?&]app=1/.test(location.search) ||
     (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
   var ua = navigator.userAgent || '';
   var android = /Android/i.test(ua);
   var lien = lireLien();
+  // Android (Chrome, Samsung Internet) : l'appli installée repart de « ?app=1 » sans le « # ».
+  // Le lien est donc aussi gardé sur l'appareil (même mémoire que le navigateur sur Android).
+  try {
+    if (lien) localStorage.setItem('pef-lien', lien);
+    else lien = localStorage.getItem('pef-lien') || '';
+    if (lien && !OK.test(lien)) lien = '';
+  } catch (e) {}
+  // Le manifeste (icône + « Installer ») n'est ajouté que hors iPhone/iPad : sur iPhone, il ferait perdre le lien.
+  if (/Android/i.test(navigator.userAgent || '')) {
+    var mf = document.createElement('link'); mf.rel = 'manifest'; mf.href = 'manifest.webmanifest';
+    document.head.appendChild(mf);
+    if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js'); } catch (e) {} }
+  }
 
   if (!lien) {
     show('vLien');
@@ -120,8 +138,10 @@
   }
 
   show('vAjout');
+  var samsung = /SamsungBrowser/i.test(ua);
   $('ios').hidden = android;
-  $('and').hidden = !android;
+  $('and').hidden = !android || samsung;
+  $('sam').hidden = !samsung;
   var perso = /\?cle=/.test(lien);
   $('perso').hidden = !perso; $('fam').hidden = perso;
 })();
