@@ -15,18 +15,23 @@
 <style>
   *{box-sizing:border-box}
   html,body{margin:0;background:#FBF7F1;color:#2f4a3f;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
-  main{max-width:440px;margin:0 auto;padding:max(40px,env(safe-area-inset-top)) 22px 40px;text-align:center}
-  .ic{width:96px;height:96px;border-radius:22px;box-shadow:0 8px 24px rgba(53,111,102,.22)}
-  h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:2rem;margin:18px 0 6px}
-  p{font-size:1rem;line-height:1.5;margin:0 0 14px}
-  .card{background:#fff;border-radius:20px;padding:20px;margin-top:22px;box-shadow:0 4px 18px rgba(47,74,63,.08);text-align:left}
-  .card h2{font-size:1.0625rem;margin:0 0 12px;color:#356F66}
-  ol{margin:0;padding-left:1.3em;line-height:1.6}
-  li{margin-bottom:6px}
-  .btn{display:block;width:100%;border:0;border-radius:999px;background:#356F66;color:#fff;font-size:1rem;font-weight:700;padding:15px;margin-top:22px;text-decoration:none;text-align:center;cursor:pointer}
+  main{max-width:440px;margin:0 auto;padding:max(34px,env(safe-area-inset-top)) 22px 30px;text-align:center}
+  .ic{width:84px;height:84px;border-radius:20px;box-shadow:0 8px 24px rgba(53,111,102,.22)}
+  h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:1.9rem;margin:14px 0 4px}
+  .sub{font-size:1rem;line-height:1.45;margin:0 0 18px}
+  .step{display:flex;gap:14px;align-items:center;background:#fff;border-radius:18px;padding:14px 16px;margin-bottom:12px;box-shadow:0 4px 18px rgba(47,74,63,.08);text-align:left}
+  .n{flex:0 0 32px;height:32px;border-radius:50%;background:#356F66;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .t{flex:1;font-size:1rem;line-height:1.4}
+  .t small{font-size:.8rem;color:#6b7a73}
+  .share{flex:0 0 44px;width:44px;height:44px;border-radius:12px;background:#EEF2F0;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:#2f4a3f}
+  .row{background:#F2F2F4;border-radius:10px;padding:8px 10px;font-size:.8rem;display:inline-flex;gap:8px;align-items:center;white-space:nowrap;color:#111;margin-top:10px}
+  .plus{width:20px;height:20px;border:1.6px solid #111;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1}
+  .add{flex:0 0 auto;color:#0A7AFF;font-weight:700;font-size:.95rem;background:#F2F2F4;border-radius:10px;padding:8px 12px}
+  .and .add{color:#1a73e8}
+  .note{font-size:.8125rem;color:#6b7a73;margin-top:16px;line-height:1.45}
   textarea{width:100%;min-height:92px;border:1px solid #cfd9d4;border-radius:14px;padding:12px;font-size:1rem;font-family:inherit;color:#2f4a3f}
   .err{color:#A33B32;font-size:.9375rem;margin-top:10px;min-height:1.2em}
-  .small{font-size:.8125rem;color:#6b7a73;margin-top:22px}
+  .btn{display:block;width:100%;border:0;border-radius:999px;background:#356F66;color:#fff;font-size:1rem;font-weight:700;padding:15px;margin-top:18px;text-decoration:none;text-align:center;cursor:pointer}
   [hidden]{display:none!important}
 </style>
 </head>
@@ -46,25 +51,18 @@
 
   <!-- Vue 2 : lien prêt, ajout à l'écran d'accueil -->
   <section id="vAjout" hidden>
-    <p>Votre planner est prêt. Ajoutez-le à votre écran d'accueil pour l'ouvrir d'un geste.</p>
-    <div class="card" id="cIos">
-      <h2>Sur iPhone ou iPad (Safari)</h2>
-      <ol>
-        <li>Touchez le bouton <b>Partager</b> (carré avec une flèche vers le haut).</li>
-        <li>Choisissez <b>« Sur l'écran d'accueil »</b>.</li>
-        <li>Touchez <b>Ajouter</b>.</li>
-      </ol>
+    <p class="sub">Installez votre planner sur cet appareil en 3&nbsp;gestes.</p>
+    <div id="ios">
+      <div class="step"><div class="n">1</div><div class="t">Touchez le bouton <b>Partager</b> de votre navigateur</div><div class="share"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2f4a3f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg></div></div>
+      <div class="step"><div class="n">2</div><div class="t">Choisissez <b>« Sur l'écran d'accueil »</b> <small>(faites défiler si besoin)</small><br><span class="row"><span class="plus">+</span>Sur l'écran d'accueil</span></div></div>
+      <div class="step"><div class="n">3</div><div class="t">Touchez <b>Ajouter</b> : l'icône apparaît sur votre écran</div><span class="add">Ajouter</span></div>
     </div>
-    <div class="card" id="cAndroid">
-      <h2>Sur Android (Chrome)</h2>
-      <ol>
-        <li>Touchez le menu <b>⋮</b> en haut à droite.</li>
-        <li>Choisissez <b>« Ajouter à l'écran d'accueil »</b>.</li>
-        <li>Touchez <b>Ajouter</b>.</li>
-      </ol>
+    <div id="and" class="and" hidden>
+      <div class="step"><div class="n">1</div><div class="t">Touchez le menu <b>⋮</b> en haut à droite de Chrome</div><div class="share">⋮</div></div>
+      <div class="step"><div class="n">2</div><div class="t">Choisissez <b>« Ajouter à l'écran d'accueil »</b> <small>(ou « Installer l'application »)</small><br><span class="row"><span class="plus">+</span>Ajouter à l'écran d'accueil</span></div></div>
+      <div class="step"><div class="n">3</div><div class="t">Touchez <b>Ajouter</b> (ou <b>Installer</b>) : l'icône apparaît sur votre écran</div><span class="add">Ajouter</span></div>
     </div>
-    <a class="btn" id="ouvrir" href="#">Ouvrir mon planner maintenant</a>
-    <p class="small"><a href="#" id="changer" style="color:#6b7a73">Changer de lien</a></p>
+    <p class="note">Ensuite, ouvrez toujours votre planner depuis l'icône <b>Mon Ménage</b>.<br><span id="perso">Ce lien est personnel : ne le partagez pas.</span><span id="fam" hidden>Ce lien permet de consulter le planner de la famille.</span></p>
   </section>
 
   <!-- Vue 3 : ouverture depuis l'icône -->
@@ -122,14 +120,10 @@
   }
 
   show('vAjout');
-  $('cIos').hidden = android;
-  $('cAndroid').hidden = !android && /iPhone|iPad|iPod|Macintosh/i.test(ua);
-  $('ouvrir').href = lien;
-  $('changer').onclick = function (e) {
-    e.preventDefault();
-    location.replace(location.pathname + '#');
-    location.reload();
-  };
+  $('ios').hidden = android;
+  $('and').hidden = !android;
+  var perso = /\?cle=/.test(lien);
+  $('perso').hidden = !perso; $('fam').hidden = perso;
 })();
 </script>
 </body>
