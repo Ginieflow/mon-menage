@@ -12,11 +12,9 @@
 <meta name="robots" content="noindex">
 <link rel="apple-touch-icon" href="icone-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
-<link rel="icon" type="image/png" sizes="512x512" href="icone-512.png">
-<link rel="manifest" id="mf" href="manifest.json">
 <script>
-  // Sur iPhone/iPad, le manifeste ferait perdre le lien de la cliente : on le retire tout de suite.
-  if (!/Android/i.test(navigator.userAgent || '')) { var m = document.getElementById('mf'); if (m) m.parentNode.removeChild(m); }
+  // Android : page dédiée (avec manifeste pour « Installer »). iPhone/iPad : cette page, sans manifeste.
+  if (/Android/i.test(navigator.userAgent || '')) location.replace('android.html' + location.search + location.hash);
 </script>
 <style>
   *{box-sizing:border-box}
@@ -99,6 +97,8 @@
   }
   function nettoyer(txt) {
     var t = String(txt || '').trim();
+    var mu = t.match(/[#&]u=([^&\s]+)/);
+    if (mu) { try { t = decodeURIComponent(mu[1]); } catch (e) {} }
     var m = t.match(/https:\/\/script\.google\.com\/[^\s"'<>]+/);
     if (!m) return '';
     var u = m[0].replace(/[.,;)]+$/, '');
@@ -113,17 +113,6 @@
   var ua = navigator.userAgent || '';
   var android = /Android/i.test(ua);
   var lien = lireLien();
-  // Android (Chrome, Samsung Internet) : l'appli installée repart de « ?app=1 » sans le « # ».
-  // Le lien est donc aussi gardé sur l'appareil (même mémoire que le navigateur sur Android).
-  try {
-    if (lien) localStorage.setItem('pef-lien', lien);
-    else lien = localStorage.getItem('pef-lien') || '';
-    if (lien && !OK.test(lien)) lien = '';
-  } catch (e) {}
-  // Le manifeste (icône + « Installer ») n'est ajouté que hors iPhone/iPad : sur iPhone, il ferait perdre le lien.
-  if (/Android/i.test(navigator.userAgent || '') && 'serviceWorker' in navigator) {
-    try { navigator.serviceWorker.register('sw.js'); } catch (e) {}
-  }
 
   if (!lien) {
     show('vLien');
