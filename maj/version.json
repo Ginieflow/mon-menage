@@ -1,7 +1,7 @@
 {
- "version": "1.2-mm",
+ "version": "1.3-mm",
  "noyau": 1,
- "paquet": "paquet-1.2.json",
+ "paquet": "paquet-1.3.json",
  "date": "2026-12-19",
- "sig": "nGC1Sa77EQu3OK5QXFCIqmAnPOAfLOa2b9xlKpWg29d2glnNFijPajb34SWnsPwniUjfOJNCwGG6l8gNEbCweaqUCgbmlDD8c+PGoVG3RHnEOWM0Aogyu3diZH6LhcgDsWqOQJ/Mh1l78U3A687HXFY+DAkZjru6/qmNvdxz5a7z6r5LmDvrGbVp4L84sLakny6msQaJKBELl1bTNZm/gLYGRjMDd+bGKOTBh/mdaDlsOc40CZnc44uMZ1kGAWWpEWyhSsV9uKWZajUXlt6kAnjrgmKzFTVcaGUfeVGCdatgumY1Mg4Y2O26q6go0huhAm4ke6UPlq23AQ9wwXqIXw=="
+ "sig": "HKmt8N0s/UjGa66LOlgGqtQ49t1FjEhZ1mviGWAITphtAg0V7bS9Ay/gbZDDDXvQaNEvYCX2lOqbiVniq7X2dVcsH6WrjEsSjfsUM8cZx7Sr7CfeBMh3LcqIq1MwZBdJ58jzTizHCQ7uLnUhJ3Z60Cn9VEtc6ono7AUKJuHR4sDIjeNkkTr7NIZqR8NpnpoZOVXN9PmAb13eUmSwi6mQJeXWYAA0jkFrLyXpbIjb8bUQZE7b4WjeLyfnHgEI21tAW61jqlitIkoFCOI/jXJGG2NrfOqzlXCJU+MIYpowY+SlH69qc7Jx96xr2rgBs6ezZvumGub1RF5it2pt8GEyeg=="
 }
